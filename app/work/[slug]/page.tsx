@@ -101,7 +101,7 @@ export default async function ProjectPage({ params }: PageProps) {
             src={project.figure.src}
             alt={project.figure.alt}
             sizes="(min-width: 900px) 800px, 92vw"
-            className="mx-auto max-w-full md:max-w-[50rem]"
+            className="mx-auto w-full max-w-[50rem]"
           />
           <figcaption className="mt-4 text-center text-sm text-muted">{project.figure.caption}</figcaption>
         </figure>

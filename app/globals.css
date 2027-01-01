@@ -98,6 +98,11 @@
     border-radius: 1.5rem;
   }
 
+  /* The corners of a turning orbit layer reach past a narrow page. Clipping keeps them from widening it. */
+  main {
+    overflow-x: clip;
+  }
+
   /* Capability orbits. Radii are relative to the diagram, so the whole figure scales. */
   .orbit {
     position: relative;
