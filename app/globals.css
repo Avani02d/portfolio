@@ -121,7 +121,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    animation: orbit var(--duration) linear infinite;
+    animation: orbit 160s linear infinite;
   }
 
   .orbit-node {
@@ -134,16 +134,7 @@
 
   /* Turns against its layer, so labels stay level. */
   .orbit-level {
-    animation: orbit var(--duration) linear infinite reverse;
-  }
-
-  .orbit-reverse,
-  .orbit-reverse .orbit-level {
-    animation-direction: reverse;
-  }
-
-  .orbit-reverse .orbit-level {
-    animation-direction: normal;
+    animation: orbit 160s linear infinite reverse;
   }
 
   .orbit[data-paused="true"] :is(.orbit-layer, .orbit-level),

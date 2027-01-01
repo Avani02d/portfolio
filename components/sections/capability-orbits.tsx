@@ -8,11 +8,14 @@ export interface OrbitView {
   capabilities: { name: string; detail: string; links: ProjectLink[] }[];
 }
 
-/** Radius as a share of the diagram, time for one turn, and the angle of the first label. */
+/**
+ * Radius as a share of the diagram, and the angle of the first label.
+ * The rings turn together, and these angles keep the labels apart through the whole turn.
+ */
 const geometry = [
-  { radius: '20.5cqw', duration: '90s', offset: 45 },
-  { radius: '33cqw', duration: '140s', offset: 0 },
-  { radius: '45cqw', duration: '200s', offset: 30 },
+  { radius: '19cqw', offset: 0 },
+  { radius: '32cqw', offset: 32 },
+  { radius: '45.5cqw', offset: 48 },
 ];
 
 export function CapabilityOrbits({ orbits }: { orbits: OrbitView[] }) {
@@ -31,11 +34,11 @@ export function CapabilityOrbits({ orbits }: { orbits: OrbitView[] }) {
             Software Engineering
           </div>
           {orbits.map((ring, o) => {
-            const { radius, duration, offset } = geometry[o];
+            const { radius, offset } = geometry[o];
             return (
-              <div key={ring.name} style={{ '--radius': radius, '--duration': duration } as CSSProperties}>
+              <div key={ring.name} style={{ '--radius': radius } as CSSProperties}>
                 <div className="orbit-ring" />
-                <ul aria-label={ring.name} className={`orbit-layer hidden md:block ${o === 1 ? 'orbit-reverse' : ''}`}>
+                <ul aria-label={ring.name} className="orbit-layer hidden md:block">
                   {ring.capabilities.map((capability, i) => (
                     <li
                       key={capability.name}
