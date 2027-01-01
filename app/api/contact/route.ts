@@ -1,72 +1,66 @@
-import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { profile } from '@/data/profile';
+import { validateContact } from '@/lib/contact';
+import { isRateLimited } from '@/lib/rate-limit';
+
+const MAX_BODY_LENGTH = 20_000;
+const MIN_FILL_TIME_MS = 2000;
+
+function failure(status: number, error: string, extra?: object) {
+  return Response.json({ error, ...extra }, { status });
+}
 
 export async function POST(request: Request) {
+  const origin = request.headers.get('origin');
+  if (origin && URL.parse(origin)?.host !== request.headers.get('host')) {
+    return failure(403, 'Messages can only be sent from this site.');
+  }
+
+  const raw = await request.text();
+  if (raw.length > MAX_BODY_LENGTH) return failure(413, 'The message is too long.');
+
+  let body: Record<string, unknown>;
   try {
-    const body = await request.json();
-    const { name, email, message } = body;
+    const parsed: unknown = JSON.parse(raw);
+    if (typeof parsed !== 'object' || parsed === null) throw new Error('Not an object');
+    body = parsed as Record<string, unknown>;
+  } catch {
+    return failure(400, 'The message could not be read.');
+  }
 
-    // Client-side payload validation
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: 'Name, email, and message are required fields.' },
-        { status: 400 }
-      );
-    }
+  const { values, errors } = validateContact(body);
+  if (Object.keys(errors).length > 0) {
+    return failure(400, 'Check the marked fields and send again.', { fields: errors });
+  }
 
-    // Verify email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return NextResponse.json(
-        { error: 'Please enter a valid email address.' },
-        { status: 400 }
-      );
-    }
+  // People leave the hidden field empty and need more than a moment to write.
+  const elapsed = typeof body.elapsed === 'number' ? body.elapsed : 0;
+  if (body.website || elapsed < MIN_FILL_TIME_MS) {
+    return failure(400, 'The message looked automated and was not sent. Wait a moment and send again.');
+  }
 
-    const resendApiKey = process.env.RESEND_API_KEY;
+  const client = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
+  if (isRateLimited(client)) {
+    return failure(429, 'Too many messages from this connection. Try again in ten minutes.');
+  }
 
-    // Graceful developer fallback when key is not configured locally
-    if (!resendApiKey || resendApiKey === 'MOCK_KEY') {
-      console.warn("RESEND_API_KEY environment variable is not defined or is set to mock. Simulating email delivery for local testing.");
-      
-      // Simulate network latency
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      
-      return NextResponse.json({
-        success: true,
-        message: 'Message sent successfully (Simulated - Configure RESEND_API_KEY for production).'
-      });
-    }
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey || apiKey === 'MOCK_KEY') {
+    return failure(503, 'The form cannot send messages right now.');
+  }
 
-    const resend = new Resend(resendApiKey);
-
-    // Send email using Resend
-    const { data, error } = await resend.emails.send({
+  try {
+    const { error } = await new Resend(apiKey).emails.send({
       from: 'Portfolio Contact <onboarding@resend.dev>',
-      to: 'avanidpoojary02@gmail.com',
-      subject: `New Portfolio Message from ${name}`,
-      text: `You have received a new message from your portfolio contact form:\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
-      replyTo: email,
+      to: profile.email,
+      replyTo: values.email,
+      subject: `Portfolio message from ${values.name}`,
+      text: `Name: ${values.name}\nEmail: ${values.email}\n\n${values.message}`,
     });
-
-    if (error) {
-      console.error("Resend API error:", error);
-      return NextResponse.json(
-        { error: error.message || 'An error occurred with the email provider.' },
-        { status: 500 }
-      );
-    }
-
-    return NextResponse.json({
-      success: true,
-      message: 'Your message has been sent successfully!',
-      data
-    });
-  } catch (err: any) {
-    console.error("API Route Server Error:", err);
-    return NextResponse.json(
-      { error: err.message || 'An internal server error occurred.' },
-      { status: 500 }
-    );
+    if (error) throw new Error(error.message);
+    return Response.json({ success: true });
+  } catch (error) {
+    console.error('Contact email failed:', error instanceof Error ? error.message : error);
+    return failure(502, 'The message was not sent because the email service failed.');
   }
 }
