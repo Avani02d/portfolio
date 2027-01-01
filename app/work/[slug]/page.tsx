@@ -84,12 +84,15 @@ export default async function ProjectPage({ params }: PageProps) {
         {project.note && <p className="mt-5 text-base text-muted">{project.note}</p>}
       </Part>
       {project.upstream && (
-        <Part title="Authorship">
-          The original implementation is by {project.upstream.author}, in{' '}
-          <a href={`https://github.com/${project.upstream.repository}`} className="dashed-link">
-            {project.upstream.repository}
-          </a>
-          . The repository linked above is my public fork of it. This page describes the application as a whole.
+        <Part title="Credits and contribution">
+          <p>
+            The public codebase is {project.upstream.author}’s repository,{' '}
+            <a href={`https://github.com/${project.upstream.repository}`} className="dashed-link">
+              {project.upstream.repository}
+            </a>
+            . The code linked above is my fork of it.
+          </p>
+          {project.contribution && <p className="mt-4">{project.contribution}</p>}
         </Part>
       )}
       {project.figure && (

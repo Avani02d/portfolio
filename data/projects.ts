@@ -151,6 +151,8 @@ export const projects: Project[] = [
     featured: false,
     repository: 'WealthWise',
     upstream: { author: 'Devesh Tiwari', repository: 'deveshyaara/WealthWise' },
+    contribution:
+      'My work on WealthWise covered receipt processing with Google Gemini, expense tracking and financial analytics, sign-in with Clerk, and the relational data layer on Supabase and PostgreSQL.',
   },
   {
     slug: 'guruos',

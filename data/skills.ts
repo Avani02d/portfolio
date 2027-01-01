@@ -32,18 +32,18 @@ export const skillGroups: SkillGroup[] = [
     name: 'Databases',
     summary: 'Document and relational stores.',
     items: ['MongoDB', 'PostgreSQL', 'Supabase', 'SQL'],
-    projects: ['shopwise-plus'],
+    projects: ['shopwise-plus', 'wealthwise'],
   },
   {
     name: 'Artificial Intelligence',
     summary: 'Language models connected to real data.',
-    items: ['LLMs', 'RAG', 'NLP', 'LangGraph', 'Gemini'],
-    projects: ['guruos'],
+    items: ['LLMs', 'RAG', 'NLP', 'LangGraph', 'Gemini', 'Computer Vision'],
+    projects: ['guruos', 'wealthwise'],
   },
   {
     name: 'Machine Learning',
     summary: 'From exploring a dataset to evaluating a trained model.',
-    items: ['TensorFlow', 'Keras', 'Scikit-learn', 'Pandas', 'NumPy'],
+    items: ['TensorFlow', 'Keras', 'Scikit-learn', 'Pandas', 'NumPy', 'Deep Learning'],
     projects: ['bike-sharing-demand', 'human-action-detection'],
   },
   {
@@ -102,7 +102,7 @@ export const orbits: Orbit[] = [
       {
         name: 'Database Management',
         detail: 'Shaping schemas and updates so that data stays correct under load.',
-        projects: ['shopwise-plus'],
+        projects: ['shopwise-plus', 'wealthwise'],
       },
       {
         name: 'System Architecture',
@@ -117,7 +117,7 @@ export const orbits: Orbit[] = [
       {
         name: 'Artificial Intelligence',
         detail: 'Retrieval and local language models that answer from a person’s own context.',
-        projects: ['guruos'],
+        projects: ['guruos', 'wealthwise'],
       },
       {
         name: 'Machine Learning',

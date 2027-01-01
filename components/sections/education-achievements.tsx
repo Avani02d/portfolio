@@ -32,6 +32,7 @@ export function EducationAchievements() {
               <p className="font-serif text-3xl md:text-4xl">{item.title}</p>
               <p className="mt-2 text-lg">{item.event}</p>
               <p className="mt-1 text-muted">{item.detail}</p>
+              <p className="mt-3 max-w-[44ch] leading-relaxed">{item.project}</p>
             </li>
           ))}
         </ul>

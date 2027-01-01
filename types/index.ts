@@ -31,6 +31,8 @@ export interface Project {
   repository?: string;
   /** Set when the public repository is a fork: who wrote the original, and where it is. */
   upstream?: { author: string; repository: string };
+  /** Own part in a project that others also worked on, as stated in the resume. */
+  contribution?: string;
   demo?: string;
   /** Authorship or availability facts a reader should know. */
   note?: string;
