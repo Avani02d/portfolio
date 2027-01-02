@@ -19,6 +19,7 @@ export function EducationAchievements() {
           <div>
             <p className="font-serif text-3xl md:text-4xl">{education.institution}</p>
             <p className="mt-2 text-lg">{education.degree}</p>
+            <p className="mt-1 text-muted">Affiliated to {education.university}</p>
           </div>
           <p className="text-muted">
             {education.period}, CGPA {education.cgpa}

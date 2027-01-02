@@ -4,7 +4,7 @@ import type { Orbit, SkillGroup } from '@/types';
 export const coreSkill: SkillGroup = {
   name: 'Software Engineering',
   summary: 'The habits under everything else: clear structure, sound data structures, and history you can read.',
-  items: ['OOP', 'Data Structures & Algorithms', 'SDLC', 'Modular Architecture', 'Git'],
+  items: ['OOP', 'Data Structures & Algorithms', 'SDLC', 'Modular Architecture', 'Git', 'GitHub', 'VS Code'],
   projects: ['shopwise-plus', 'developer-portfolio'],
 };
 
@@ -43,19 +43,19 @@ export const skillGroups: SkillGroup[] = [
   {
     name: 'Machine Learning',
     summary: 'From exploring a dataset to evaluating a trained model.',
-    items: ['TensorFlow', 'Keras', 'Scikit-learn', 'Pandas', 'NumPy', 'Deep Learning'],
+    items: ['TensorFlow', 'Keras', 'Scikit-learn', 'Pandas', 'NumPy', 'Predictive Modeling', 'Deep Learning'],
     projects: ['bike-sharing-demand', 'human-action-detection'],
   },
   {
     name: 'Cloud & Deployment',
     summary: 'Automated checks, then a deployment people can open.',
-    items: ['Vercel', 'Google Cloud Platform', 'CI/CD'],
+    items: ['Vercel', 'Google Cloud Platform', 'Vertex AI', 'CI/CD'],
     projects: ['shopwise-plus', 'bike-sharing-demand', 'developer-portfolio'],
   },
   {
     name: 'Testing & Security',
     summary: 'Proof that the software works, and that it refuses what it should.',
-    items: ['Playwright', 'Postman', 'RBAC', 'Authentication', 'API Testing'],
+    items: ['Playwright', 'Postman', 'Lighthouse', 'API Testing', 'Integration Testing', 'End-to-End Testing', 'Authentication', 'RBAC', 'Rate Limiting'],
     projects: ['shopwise-plus'],
   },
 ];

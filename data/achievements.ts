@@ -8,9 +8,9 @@ interface Achievement {
 
 export const achievements: Achievement[] = [
   {
-    title: 'National Finalist',
+    title: 'Top 75 teams',
     event: 'VOIS Tech Innovation Marathon 2.0',
-    detail: 'Selected among the top 75 teams nationwide.',
+    detail: 'Selected among the Top 75 teams nationwide.',
     project: 'Team project: HealthLink, a health-records platform on Ethereum where patients control consent.',
   },
   {

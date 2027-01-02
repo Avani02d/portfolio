@@ -10,7 +10,7 @@ export const experience: Experience[] = [
       'Engineered a QR-based check-in solution that reduced participant wait times by 80% and streamlined attendance tracking for 250+ participants.',
       'Gave real-time technical support, troubleshooting and debugging help to 100+ attendees during hands-on workshops and events.',
       'Supported event operations through system configuration, infrastructure management and coordination of technical requirements.',
-      'Diagnosed and resolved software and infrastructure bottlenecks to keep technical events running reliably.',
+      'Diagnosed and resolved software and infrastructure bottlenecks, maintaining 100% operational uptime during technical events.',
     ],
   },
   {

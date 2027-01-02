@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { SectionIndex } from '@/components/navigation/section-index';
 import { Contact } from '@/components/sections/contact';
 import { EducationAchievements } from '@/components/sections/education-achievements';
 import { EngineeringCapabilities } from '@/components/sections/engineering-capabilities';
@@ -25,7 +24,6 @@ export default function HomePage() {
       <EducationAchievements />
       <EngineeringProcess />
       <Contact />
-      <SectionIndex />
     </>
   );
 }

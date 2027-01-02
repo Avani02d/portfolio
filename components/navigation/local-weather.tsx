@@ -18,8 +18,8 @@ export function LocalWeather() {
 
   if (!weather) return null;
   return (
-    <span className="whitespace-nowrap">
-      {weather.temperature}°C<span className="hidden lg:inline">, {weather.condition.toLowerCase()}</span>
+    <span className="whitespace-nowrap max-[409px]:hidden">
+      {weather.temperature}°C<span className="hidden min-[1200px]:inline">, {weather.condition.toLowerCase()}</span>
     </span>
   );
 }
