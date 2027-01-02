@@ -6,7 +6,9 @@ const source =
 export async function GET() {
   try {
     const response = await fetch(source, {
-      next: { revalidate: 900 },
+      // The response below is cached at the edge. Caching here too would hand the first visitor
+      // after a quiet spell an old observation, which is then rejected.
+      cache: 'no-store',
       signal: AbortSignal.timeout(5000),
     });
     if (!response.ok) throw new Error(`Open-Meteo answered ${response.status}`);
