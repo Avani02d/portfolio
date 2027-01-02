@@ -1,12 +1,187 @@
 @import "tailwindcss";
 
+@theme {
+  --color-paper: #f5f8f8;
+  --color-tint: #dfebec;
+  --color-line: #b4c4c4;
+  --color-muted: #475a59;
+  --color-ink: #0f2220;
+  --color-peacock: #00566b;
+  --color-marigold: #e5a11a;
+
+  --font-serif: var(--font-crimson), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --text-display: clamp(2.875rem, 6.3vw, 5.75rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.025em;
+  --text-heading: clamp(2.125rem, 4.4vw, 3.75rem);
+  --text-heading--line-height: 1.05;
+  --text-heading--letter-spacing: -0.015em;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
+
   body {
-    background-color: #0b0c10;
-    color: #c5c6c7;
-    overflow-x: hidden;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-peacock);
+    color: white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-peacock);
+    outline-offset: 4px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* The page's one column system: a narrow label column and a wide content column. */
+  .shell {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .dashed-link {
+    text-decoration: underline dashed 1px;
+    text-underline-offset: 0.32em;
+    text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+    transition: color 160ms, text-decoration-color 160ms;
+  }
+
+  .dashed-link:hover {
+    color: var(--color-peacock);
+    text-decoration-color: currentColor;
+  }
+
+  /* Devices */
+  .device {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    overflow: hidden;
+    background: white;
+    border: 0.4rem solid var(--color-ink);
+  }
+
+  .device-desktop {
+    width: 84%;
+    aspect-ratio: 1440 / 900;
+    border-radius: 0.6rem;
+  }
+
+  .device-tablet {
+    height: 90%;
+    aspect-ratio: 820 / 1180;
+    border-radius: 1rem;
+  }
+
+  .device-mobile {
+    height: 90%;
+    aspect-ratio: 390 / 844;
+    border-radius: 1.5rem;
+  }
+
+  /* The corners of a turning orbit layer reach past a narrow page. Clipping keeps them from widening it. */
+  main {
+    overflow-x: clip;
+  }
+
+  /* Capability orbits. Radii are relative to the diagram, so the whole figure scales. */
+  .orbit {
+    position: relative;
+    aspect-ratio: 1;
+    container-type: inline-size;
+  }
+
+  .orbit-ring {
+    position: absolute;
+    inset: calc(50cqw - var(--radius));
+    border: 1px dashed var(--color-line);
+    border-radius: 50%;
+  }
+
+  .orbit-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: orbit 160s linear infinite;
+  }
+
+  .orbit-node {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateX(var(--radius)) rotate(calc(-1 * var(--angle)));
+  }
+
+  /* Turns against its layer, so labels stay level. */
+  .orbit-level {
+    animation: orbit 160s linear infinite reverse;
+  }
+
+  .orbit[data-paused="true"] :is(.orbit-layer, .orbit-level),
+  .orbit:is(:hover, :focus-within) :is(.orbit-layer, .orbit-level) {
+    animation-play-state: paused;
+  }
+
+  /* Process line: drawn by scrolling where the browser supports it, complete elsewhere. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .process {
+        view-timeline: --process block;
+      }
+
+      .process-progress {
+        animation: draw linear both;
+        animation-timeline: --process;
+        animation-range: entry 60% cover 62%;
+      }
+    }
+  }
+}
+
+@keyframes orbit {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
   }
 }

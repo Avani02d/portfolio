@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Avani D Poojary, portfolio
 
-## Getting Started
+The source of [avanidpoojary.tech](https://avanidpoojary.tech): a homepage in eight sections and a case study for each project.
 
-First, run the development server:
+Built with Next.js, React, TypeScript and Tailwind CSS, and hosted on Vercel.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Before publishing a change:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Change the content
 
-## Learn More
+All text lives in `data/`. Components only lay it out.
 
-To learn more about Next.js, take a look at the following resources:
+| File | Holds |
+|---|---|
+| `profile.ts` | Name, introduction, links, site address |
+| `projects.ts` | Projects, in display order. `featured` gives a project a large preview |
+| `skills.ts` | The expertise matrix and the capability orbits |
+| `experience.ts`, `education.ts`, `achievements.ts`, `process.ts` | The remaining sections |
+| `github-snapshot.ts` | Repository list used when GitHub cannot be reached |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Adding a project to `projects.ts` also adds its page, sitemap entry and structured data. A public repository is never shown until it is listed there.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+To replace the resume, overwrite `public/resume/Avani_D_Poojary_Resume.pdf`.
 
-## Deploy on Vercel
+## Services
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Service | Used for | When it is unavailable |
+|---|---|---|
+| GitHub public API, without a token | Dates of recent work, refreshed hourly | A dated copy is shown and labelled |
+| Open-Meteo | Weather in Bengaluru, cached for 15 minutes | The weather is left out |
+| Resend | Contact form | The form opens the visitor's email app |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The contact form needs `RESEND_API_KEY` in the environment, at build time and at run time.
+
+## Structure
+
+```text
+app/          pages, API routes, sitemap, robots, icons
+components/   layout, navigation, sections, projects, ui
+data/         content
+hooks/ lib/   behaviour and services
+tests/        unit tests
+```
